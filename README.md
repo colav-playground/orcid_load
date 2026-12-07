@@ -52,7 +52,7 @@ What It Does
 * Extracts ORCID identifiers from the following data sources:
 * OpenAlex (openalexco.authors)
 * SCIENTI databases (scienti_udea_2024, scienti_uec_2024, scienti_unaula_2024, scienti_univalle_2024)
-* Minciencias / CVLAC (yuku.cvlac_stage)
+* Minciencias / CVLAC (dam.cvlac_stage)
 * Normalizes all ORCID identifiers to the standard https://orcid.org/{id} format using get_id_from_url.
 * Checks if each ORCID already exists in orcidco.summaries.
 * Inserts only new ORCID records from orcid.summaries into orcidco.summaries.
@@ -73,3 +73,8 @@ Run with
 ``` 
 python orcid_cut.py
 ``` 
+
+The full ORCID data is read from `orcid.summaries`. By default, the selected
+records are written to `orcidco.summaries`. Use `MONGODB_URI` to change the
+MongoDB connection or `ORCID_DESTINATION_DB` to change only the destination
+database.
